@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TOKO AZ-ZAHRA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+      font-family:'Poppins', sans-serif;
+    }
+
+    body{
+      background: linear-gradient(
+      180deg,
+      #fff5f7 0%,
+      #ffd9e6 25%,
+      #ffb6d0 50%,
+      #ff8fb6 75%,
+      #ff5c9f 100%
+      );
+      overflow-x:hidden;
+      color:#333;
+    }
+
+    /* NAVBAR */
+    header{
+      position:fixed;
+      top:0;
+      width:100%;
+      z-index:1000;
+      padding:18px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      transition:0.4s;
+      backdrop-filter: blur(10px);
+    }
+
+    header.scrolled{
+      background:rgba(255,255,255,0.85);
+      box-shadow:0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    .logo{
+      font-size:28px;
+      font-weight:800;
+      background:linear-gradient(to right,#ff2d75,#ff7eb3);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    nav a{
+      text-decoration:none;
+      margin-left:25px;
+      color:#d81b60;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    nav a:hover{
+      color:#ff2d75;
+    }
+
+    section{
+      min-height:100vh;
+      padding:120px 8% 80px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    /* HERO */
+    .hero{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:50px;
+      align-items:center;
+    }
+
+    .hero-text h1{
+      font-size:65px;
+      line-height:1.1;
+      margin-bottom:20px;
+      background:linear-gradient(to right,#ff0066,#ff7eb3,#ff2d75);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      font-weight:800;
+    }
+
+    .hero-text p{
+      font-size:22px;
+      color:#7a2950;
+      line-height:1.8;
+      margin-bottom:30px;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:15px 35px;
+      background:linear-gradient(to right,#ff2d75,#ff6fa5);
+      color:white;
+      border-radius:50px;
+      text-decoration:none;
+      font-weight:600;
+      box-shadow:0 10px 25px rgba(255,45,117,0.3);
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      transform:translateY(-5px);
+    }
+
+    .hero img{
+      width:100%;
+      border-radius:30px;
+      box-shadow:0 15px 40px rgba(0,0,0,0.2);
+    }
+
+    /* TITLE */
+    .title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .title h2{
+      font-size:45px;
+      color:#c2185b;
+      margin-bottom:15px;
+    }
+
+    .title p{
+      color:#7a2950;
+      font-size:18px;
+    }
+
+    /* PRODUCT */
+    .products{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:35px;
+      width:100%;
+    }
+
+    .card{
+      background:rgba(255,255,255,0.85);
+      border-radius:25px;
+      overflow:hidden;
+      transition:0.4s;
+      box-shadow:0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    .card:hover{
+      transform:translateY(-15px);
+      box-shadow:0 20px 45px rgba(0,0,0,0.2);
+    }
+
+    .card img{
+      width:100%;
+      height:320px;
+      object-fit:cover;
+    }
+
+    .card-content{
+      padding:22px;
+    }
+
+    .card-content h3{
+      color:#d81b60;
+      margin-bottom:10px;
+      font-size:24px;
+    }
+
+    .card-content p{
+      color:#555;
+      line-height:1.7;
+      margin-bottom:15px;
+    }
+
+    .price{
+      font-weight:700;
+      color:#ff0066;
+      font-size:20px;
+    }
+
+    /* ABOUT */
+    .about{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:50px;
+      align-items:center;
+    }
+
+    .about img{
+      width:100%;
+      border-radius:30px;
+      box-shadow:0 15px 40px rgba(0,0,0,0.2);
+    }
+
+    .about-text h2{
+      font-size:45px;
+      color:#c2185b;
+      margin-bottom:25px;
+    }
+
+    .about-text p{
+      font-size:18px;
+      line-height:2;
+      color:#5a3550;
+      text-align:justify;
+    }
+
+    /* CONTACT */
+    .contact-box{
+      width:100%;
+      max-width:800px;
+      background:rgba(255,255,255,0.85);
+      padding:50px;
+      border-radius:30px;
+      text-align:center;
+      box-shadow:0 10px 35px rgba(0,0,0,0.1);
+    }
+
+    .contact-box h2{
+      font-size:42px;
+      color:#c2185b;
+      margin-bottom:20px;
+    }
+
+    .contact-box p{
+      font-size:20px;
+      margin:18px 0;
+      color:#555;
+    }
+
+    .wa-btn{
+      display:inline-block;
+      margin-top:25px;
+      padding:16px 35px;
+      background:#25D366;
+      color:white;
+      border-radius:50px;
+      text-decoration:none;
+      font-size:18px;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    .wa-btn:hover{
+      transform:scale(1.05);
+    }
+
+    /* ANIMATION */
+    .hidden{
+      opacity:0;
+      transform:translateY(60px);
+      transition:all 1s ease;
+    }
+
+    .show{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    footer{
+      text-align:center;
+      padding:30px;
+      color:white;
+      background:rgba(255,0,102,0.4);
+      font-weight:500;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:900px){
+
+      .hero,
+      .about{
+        grid-template-columns:1fr;
+      }
+
+      .hero-text h1{
+        font-size:45px;
+      }
+
+      .about-text h2{
+        font-size:36px;
+      }
+
+      nav{
+        display:none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header id="navbar">
+    <div class="logo">TOKO AZ-ZAHRA</div>
+
+    <nav>
+      <a href="#beranda">Beranda</a>
+      <a href="#fashion">Fashion</a>
+      <a href="#tentang">Tentang</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section id="beranda">
+    <div class="hero">
+
+      <div class="hero-text hidden">
+        <h1>TOKO AZ-ZAHRA</h1>
+
+        <p>
+          Tampil Cantik, Elegan & Stylish...
+          Gaya Kamu, Identitas Kamu!
+        </p>
+
+        <a href="#fashion" class="btn">Lihat Koleksi</a>
+      </div>
+
+      <div class="hidden">
+        <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=1200&auto=format&fit=crop" alt="Model Fashion Wanita">
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FASHION -->
+  <section id="fashion">
+
+    <div style="width:100%;">
+
+      <div class="title hidden">
+        <h2>Koleksi Fashion Kekinian</h2>
+        <p>Fashion modern wanita muda dengan desain cantik & elegan.</p>
+      </div>
+
+      <div class="products">
+
+        <!-- Dress -->
+        <div class="card hidden">
+          <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1200&auto=format&fit=crop" alt="Dress Wanita">
+
+          <div class="card-content">
+            <h3>Dress / Gaun</h3>
+
+            <p>
+              Dress wanita modern dengan bahan premium lembut,
+              nyaman dipakai untuk acara santai maupun formal.
+              Model elegan membuat penampilan lebih feminin.
+            </p>
+
+            <div class="price">Rp 85rb - 135rb</div>
+          </div>
+        </div>
+
+        <!-- Atasan -->
+        <div class="card hidden">
+          <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=1200&auto=format&fit=crop" alt="Baju Atasan Wanita">
+
+          <div class="card-content">
+            <h3>Baju Atasan</h3>
+
+            <p>
+              Blouse dan atasan kekinian dengan warna cantik,
+              cocok dipadukan dengan jeans maupun rok untuk gaya stylish anak muda.
+            </p>
+
+            <div class="price">Rp 45rb - 90rb</div>
+          </div>
+        </div>
+
+        <!-- Sweater -->
+        <div class="card hidden">
+          <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?q=80&w=1200&auto=format&fit=crop" alt="Sweater Wanita">
+
+          <div class="card-content">
+            <h3>Sweater Rajut</h3>
+
+            <p>
+              Sweater oversize dan rajut dengan tampilan modern,
+              nyaman digunakan sehari-hari serta memberi kesan fashionable.
+            </p>
+
+            <div class="price">Rp 65rb - 110rb</div>
+          </div>
+        </div>
+
+        <!-- Setelan -->
+        <div class="card hidden">
+          <img src="https://images.unsplash.com/photo-1495385794356-15371f348c31?q=80&w=1200&auto=format&fit=crop" alt="Setelan Wanita">
+
+          <div class="card-content">
+            <h3>Baju Setelan</h3>
+
+            <p>
+              Setelan wanita 1 pasang dengan desain kekinian,
+              tampil rapi, elegan, dan cocok digunakan untuk hangout maupun acara spesial.
+            </p>
+
+            <div class="price">Rp 95rb - 160rb</div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+  <section id="tentang">
+
+    <div class="about">
+
+      <div class="hidden">
+        <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1200&auto=format&fit=crop" alt="Model Fashion Cantik">
+      </div>
+
+      <div class="about-text hidden">
+
+        <h2>Tentang Fashion Az-Zahra</h2>
+
+        <p>
+          Fashion bukan hanya sekadar pakaian, tetapi juga menjadi
+          bentuk ekspresi diri yang mencerminkan kepribadian,
+          rasa percaya diri, dan gaya hidup seseorang. Di era modern
+          saat ini, tren fashion terus berkembang dengan model yang
+          semakin stylish, elegan, dan nyaman digunakan oleh anak muda.
+          TOKO AZ-ZAHRA hadir untuk memberikan koleksi fashion terbaik
+          dengan desain kekinian, kualitas premium, serta harga yang
+          terjangkau. Setiap produk dipilih dengan detail agar pelanggan
+          mendapatkan penampilan yang cantik, modern, dan percaya diri.
+          Dengan pelayanan ramah dan koleksi yang selalu update,
+          TOKO AZ-ZAHRA siap menjadi pilihan fashion favorit untuk
+          tampil lebih menarik setiap hari.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+  <section id="kontak">
+
+    <div class="contact-box hidden">
+
+      <h2>Alamat & Kontak</h2>
